@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sincere Apology to Suzzi 🥺</title>
+    <title>System Override: Apology</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Poppins:wght@400;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&family=Orbitron:wght@500;900&display=swap');
 
         * {
             margin: 0;
@@ -14,218 +14,249 @@
         }
 
         body {
-            background: linear-gradient(135deg, #1e0505 0%, #4a0e17 40%, #781d2c 100%);
+            background-color: #0a0508;
+            color: #ff3366;
+            font-family: 'Fira Code', monospace;
             min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
             padding: 20px;
             overflow: hidden;
-            font-family: 'Poppins', sans-serif;
             position: relative;
         }
 
-        /* Continuous Sorry Hearts Animation */
-        .sorry-heart {
+        /* Cyber Neon Matrix Background */
+        .cyber-bg {
             position: absolute;
-            bottom: -60px;
-            color: #ff4757;
-            font-size: 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            animation: flyUp var(--speed) linear infinite;
-            opacity: 0.8;
-            pointer-events: none;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
             z-index: 1;
+            pointer-events: none;
+            opacity: 0.15;
         }
 
-        .sorry-heart span {
-            font-size: 9px;
+        /* Continuous Neon Heart Particle Stream */
+        .cyber-heart {
+            position: absolute;
+            bottom: -50px;
+            color: #ff3366;
+            font-size: 18px;
+            text-shadow: 0 0 10px #ff3366, 0 0 20px #ff3366;
+            animation: streamUp var(--speed) linear infinite;
+        }
+
+        @keyframes streamUp {
+            0% { transform: translateY(0) scale(0.6); opacity: 0; }
+            20% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { transform: translateY(-110vh) scale(1); opacity: 0; }
+        }
+
+        /* Main Hacker Terminal Console */
+        .terminal-container {
+            width: 100%;
+            max-width: 550px;
+            background: rgba(15, 5, 10, 0.85);
+            border: 2px solid #ff3366;
+            border-radius: 12px;
+            box-shadow: 0 0 20px rgba(255, 51, 102, 0.3), inset 0 0 15px rgba(255, 51, 102, 0.2);
+            z-index: 10;
+            overflow: hidden;
+            animation: bootUp 0.8s ease-out;
+        }
+
+        @keyframes bootUp {
+            from { opacity: 0; transform: translateY(40px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Top Header Bar */
+        .terminal-header {
+            background: #ff3366;
+            color: #0a0508;
+            padding: 10px 15px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #0a0508;
+        }
+
+        /* Content Area */
+        .terminal-body {
+            padding: 30px 25px;
+        }
+
+        .glitch-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            color: #00f3ff;
+            text-shadow: 0 0 10px #00f3ff;
+            margin-bottom: 25px;
+            text-align: center;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .console-text {
             color: #fff;
-            background: rgba(0, 0, 0, 0.4);
-            padding: 1px 4px;
-            border-radius: 4px;
-            margin-top: -5px;
-            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .cyan-glow {
+            color: #00f3ff;
+            text-shadow: 0 0 5px #00f3ff;
             font-weight: bold;
         }
 
-        @keyframes flyUp {
-            0% { transform: translateY(0) scale(0.5) rotate(0deg); opacity: 0; }
-            10% { opacity: 0.9; }
-            90% { opacity: 0.9; }
-            100% { transform: translateY(-110vh) scale(1.2) rotate(360deg); opacity: 0; }
+        .pink-glow {
+            color: #ff3366;
+            text-shadow: 0 0 5px #ff3366;
+            font-weight: bold;
         }
 
-        /* Main UI Card */
-        .main-card {
-            background: rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 30px;
-            padding: 35px 25px;
-            width: 100%;
-            max-width: 480px;
-            text-align: center;
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4), inset 0 0 15px rgba(255, 255, 255, 0.05);
-            z-index: 10;
-            animation: cardPopup 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            position: relative;
-        }
-
-        @keyframes cardPopup {
-            from { transform: scale(0.7); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
-        }
-
-        /* Emoji Stack Section */
-        .emoji-blast {
-            font-size: 4.5rem;
-            margin-bottom: 10px;
-            display: inline-block;
-            animation: floatEmoji 3s ease-in-out infinite;
-        }
-
-        @keyframes floatEmoji {
-            0%, 100% { transform: translateY(0) scale(1); }
-            50% { transform: translateY(-10px) scale(1.05); }
-        }
-
-        h1 {
-            font-family: 'Fredoka One', cursive;
-            color: #ff6b81;
-            font-size: 2.4rem;
-            margin-bottom: 20px;
-            text-shadow: 0 0 15px rgba(255, 107, 129, 0.4);
-        }
-
-        .highlight-name {
-            color: #fff;
-            background: linear-gradient(90deg, #ff4757, #ff6b81);
-            padding: 2px 14px;
-            border-radius: 20px;
-            font-weight: 700;
-            box-shadow: 0 4px 10px rgba(255, 71, 87, 0.3);
-        }
-
-        .letter-content {
-            color: #f1f2f6;
-            font-size: 1.05rem;
-            line-height: 1.8;
-            text-align: justify;
-            margin-bottom: 25px;
-        }
-
-        .important-tag {
-            color: #ff4757;
-            font-weight: 700;
-            border-bottom: 2px dashed #ff4757;
-        }
-
-        /* Interactive Fun Buttons */
-        .btn-wrapper {
+        /* Cyberpunk Interactive Buttons */
+        .cyber-btn-group {
             display: flex;
             flex-direction: column;
-            gap: 12px;
-            margin-top: 25px;
+            gap: 15px;
+            margin-top: 30px;
         }
 
-        .action-btn {
-            padding: 15px;
-            font-size: 1.1rem;
+        .cyber-btn {
+            background: transparent;
+            border: 2px solid #00f3ff;
+            color: #00f3ff;
+            padding: 14px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
             font-weight: 700;
-            border: none;
-            border-radius: 50px;
+            letter-spacing: 2px;
             cursor: pointer;
+            border-radius: 6px;
             transition: all 0.3s ease;
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.2);
+            text-transform: uppercase;
         }
 
-        .btn-yes {
-            background: linear-gradient(90deg, #ff4757, #ff6b81);
-            color: white;
-            box-shadow: 0 10px 20px rgba(255, 71, 87, 0.4);
+        .cyber-btn:hover {
+            background: #00f3ff;
+            color: #0a0508;
+            box-shadow: 0 0 20px #00f3ff;
+            transform: scale(1.02);
         }
 
-        .btn-yes:hover {
-            transform: translateY(-3px) scale(1.02);
-            box-shadow: 0 15px 25px rgba(255, 71, 87, 0.6);
+        .cyber-btn-alt {
+            border: 2px solid #ff3366;
+            color: #ff3366;
+            box-shadow: 0 0 10px rgba(255, 51, 102, 0.2);
         }
 
-        .btn-no {
-            background: rgba(255, 255, 255, 0.1);
-            color: #f1f2f6;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            position: relative;
-        }
-
-        /* Custom Music Control Hint */
-        .music-status {
-            font-size: 0.8rem;
-            color: rgba(255, 255, 255, 0.4);
-            margin-top: 15px;
+        .cyber-btn-alt:hover {
+            background: #ff3366;
+            color: #0a0508;
+            box-shadow: 0 0 20px #ff3366;
         }
     </style>
 </head>
 <body>
 
-    <!-- Background Music Loop (Using a public domain soft emotional melody) -->
-    <iframe src="https://www.youtube.com/embed/58S_v_tqK9g?autoplay=1&loop=1&playlist=58S_v_tqK9g&mute=0" allow="autoplay" style="display:none;" id="bg-audio"></iframe>
+    <!-- Canvas For Matrix Grid background -->
+    <canvas class="cyber-bg" id="matrixCanvas"></canvas>
 
-    <!-- Flying Hearts Spawner Script -->
     <script>
-        function createSorryHeart() {
-            const container = document.body;
-            const heartEl = document.createElement('div');
-            heartEl.classList.add('sorry-heart');
-            heartEl.innerHTML = '❤️<span>Sorry</span>';
-            
-            // Random horizontal positioning and speed
-            heartEl.style.left = Math.random() * 100 + "vw";
-            const speed = Math.random() * 3 + 4; // between 4s and 7s
-            heartEl.style.setProperty('--speed', speed + 's');
-            
-            container.appendChild(heartEl);
-            
-            // Cleanup to save memory
-            setTimeout(() => {
-                heartEl.remove();
-            }, speed * 1000);
-        }
-        
-        // Fast interval to generate lots of flying sorry hearts
-        setInterval(createSorryHeart, 400);
+        // Matrix Background Effect
+        const canvas = document.getElementById('matrixCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789❤️';
+        const fontSize = 14;
+        const columns = canvas.width / fontSize;
+        const drops = Array(Math.floor(columns)).fill(1);
 
-        // Fun interaction for the "No, Never" button
-        function prankNoButton() {
-            alert("Arey! Yeh option galti se lag gaya tha, ispe click nahi karna tha 🥺\nChalo ab chupchap maaf kar do!");
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(10, 5, 8, 0.1)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#ff3366';
+            ctx.font = fontSize + 'px monospace';
+            for (let i = 0; i < drops.length; i++) {
+                const text = letters[Math.floor(Math.random() * letters.length)];
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+                drops[i]++;
+            }
         }
+        setInterval(drawMatrix, 400);
+
+        // Neon Hearts Stream Generator
+        function spawnCyberHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('cyber-heart');
+            heart.innerHTML = '⚡ ❤️';
+            heart.style.left = Math.random() * 100 + "vw";
+            const speed = Math.random() * 3 + 4;
+            heart.style.setProperty('--speed', speed + 's');
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, speed * 1000);
+        }
+        setInterval(spawnCyberHeart, 600);
     </script>
 
-    <div class="main-card">
-        <div class="emoji-blast">🥺🙏✨💖</div>
-        <h1>I'm Sorry!</h1>
-        
-        <div class="letter-content">
-            <p style="margin-bottom: 15px;">
-                Hey <span class="highlight-name">Suzzi</span>, game me tumhare sath khelna hamesha bohot badhiya lagta hai. Tum poore squad me sabse zyada sensible aur ek bht achhi friend ho.
-            </p>
-            <p style="margin-bottom: 15px;">
-                Mujhe <span class="important-tag">parents</span> ko beech me laakar wo line bilkul nahi bolni chahiye thi. Maine jaane-anjaane me wo sab bol diya, mera wo intention bilkul bhi nahi tha aur na hi main tumhein hurt karna chahta tha. 
-            </p>
-            <p>
-                Tumhare parents sach me bohot acche hain jinhone tumhe itna down-to-earth banaya hai. Meri us nadani ko bhool samajh kar please maaf kar do. Hamari dosti mere liye sach me bohot keemti hai. 🤍
-            </p>
+    <!-- Main Cyber Console -->
+    <div class="terminal-container">
+        <div class="terminal-header">
+            <span>TERMINAL://APOLOGY_OVERRIDE.EXE</span>
+            <div class="header-dots">
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
         </div>
+        
+        <div class="terminal-body">
+            <div class="glitch-title">> ACCESS_GRANTED</div>
+            
+            <div class="console-text">
+                <p style="margin-bottom: 15px;">
+                    [SYSTEM_INFO]: Connecting to squad database... Target found: <span class="cyan-glow">Suzzi</span>.
+                </p>
+                <p style="margin-bottom: 15px;">
+                    Hey Suzzi, game me tumhare sath khelna hamesha bohot badhiya lagta hai. Tum poore squad me sabse zyada sensible aur ek bohot achhi friend ho.
+                </p>
+                <p style="margin-bottom: 15px;">
+                    Mujhe <span class="pink-glow">parents</span> ko beech me laakar wo line bilkul nahi bolni chahiye thi, wo meri bohot badi galti thi. Tumhare parents sach me bohot acche hain jinhone tumhe itna down-to-earth banaya hai.
+                </p>
+                <p>
+                    Maine <span class="cyan-glow">jaane-anjaane me</span> wo sab bol diya, mera wo <span class="cyan-glow">intention bilkul nahi tha</span> aur na hi main tumhein hurt karna chahta tha. Meri us nadani ko bhool samajh kar please maaf kar do. Hamari dosti mere liye sach me bohot keemti hai.
+                </p>
+            </div>
 
-        <div class="btn-wrapper">
-            <button class="btn-yes action-btn" onclick="alert('Thank you so much Suzzi! Squad me jald hi wapas milte hain! 🤝✨')">Maaf Kiya! ❤️</button>
-            <button class="btn-no action-btn" onclick="prankNoButton()">Nahi, Kabhi Nahi! 😡</button>
+            <div class="cyber-btn-group">
+                <button class="cyber-btn" onclick="alert('SYSTEM OVERRIDE: Apology accepted! Core friendship status restored. See you in the squad! 🤝🤖')">ACCEPT APOLOGY & REBOOT</button>
+                <button class="cyber-btn cyber-btn-alt" onclick="alert('ERROR 404: Option Not Found. You must forgive! 🤖')">TERMINATE SQUAD? [NO]</button>
+            </div>
         </div>
-        
-        <div class="music-status">🎵 (Volume badha lena background music ke liye)</div>
     </div>
 
 </body>
